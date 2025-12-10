@@ -1,0 +1,91 @@
+{
+  "platform": {
+    "name": "Ericsson RAN AI Optimization Platform",
+    "version": "1.0.0",
+    "mode": "autonomous"
+  },
+  "rag": {
+    "vectorDimension": 384,
+    "indexType": "hnsw",
+    "metric": "cosine",
+    "hnswConfig": {
+      "m": 32,
+      "efConstruction": 200,
+      "efSearch": 100
+    },
+    "chunkSize": 512,
+    "chunkOverlap": 64,
+    "collections": {
+      "elex_procedures": "Ericsson ELEX troubleshooting procedures",
+      "ran_parameters": "RAN network parameters documentation",
+      "alarm_guides": "Alarm handling and resolution guides",
+      "kpi_definitions": "KPI definitions and thresholds",
+      "best_practices": "Network optimization best practices"
+    }
+  },
+  "cognitive": {
+    "decisionThreshold": 0.85,
+    "consensusMinimum": 0.75,
+    "maxIterations": 100,
+    "learningRate": 0.001,
+    "temporalAdvantageEnabled": true,
+    "reasoningDepth": 3
+  },
+  "optimization": {
+    "localScope": {
+      "maxCells": 50,
+      "impactRadius": "single_site",
+      "autoApply": true
+    },
+    "networkWide": {
+      "minAffectedNodes": 10,
+      "requiresApproval": true,
+      "rollbackEnabled": true
+    },
+    "parameters": {
+      "handover": {
+        "a3Offset": { "min": -6, "max": 6, "unit": "dB" },
+        "hysteresis": { "min": 0, "max": 6, "unit": "dB" },
+        "timeToTrigger": { "min": 0, "max": 5120, "unit": "ms" }
+      },
+      "power": {
+        "referenceSignalPower": { "min": -60, "max": 50, "unit": "dBm" },
+        "pMax": { "min": 23, "max": 33, "unit": "dBm" }
+      },
+      "load": {
+        "cioAdjustment": { "min": -24, "max": 24, "unit": "dB" },
+        "loadBalancingOffset": { "min": 0, "max": 10, "unit": "dB" }
+      }
+    }
+  },
+  "agents": {
+    "maxConcurrent": 12,
+    "topology": "adaptive",
+    "strategies": ["hierarchical", "mesh", "specialized"],
+    "types": {
+      "analyzer": "Network data analysis and pattern recognition",
+      "diagnostician": "Fault detection and root cause analysis",
+      "optimizer": "Parameter optimization and tuning",
+      "predictor": "Performance prediction and forecasting",
+      "coordinator": "Multi-agent task coordination"
+    }
+  },
+  "routing": {
+    "semantic": {
+      "enabled": true,
+      "routes": {
+        "alarm": "diagnostician",
+        "performance": "analyzer",
+        "optimization": "optimizer",
+        "prediction": "predictor"
+      }
+    },
+    "scoping": {
+      "thresholds": {
+        "local": 0.3,
+        "regional": 0.6,
+        "networkWide": 0.8
+      }
+    }
+  }
+}

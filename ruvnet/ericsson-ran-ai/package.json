@@ -1,0 +1,43 @@
+{
+  "name": "@ericsson/ran-ai-platform",
+  "version": "1.0.0",
+  "description": "Autonomous Agentic AI RAN Ericsson Optimization Platform with RAG on ELEX documentation and cognitive decision-making",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "ingest": "node src/rag/ingest-elex.js",
+    "optimize": "node src/optimization/network-optimizer.js",
+    "troubleshoot": "node src/cognitive/troubleshoot-engine.js",
+    "test": "node --test tests/",
+    "benchmark": "node tests/benchmark.js"
+  },
+  "dependencies": {
+    "ruvector": "latest",
+    "@ruvector/core": "latest",
+    "@ruvector/gnn": "latest",
+    "@ruvector/graph-node": "latest",
+    "@ruvector/tiny-dancer": "latest",
+    "@ruvector/router": "latest",
+    "@ruvector/sona": "latest",
+    "@ruvector/attention": "latest"
+  },
+  "keywords": [
+    "ericsson",
+    "ran",
+    "5g",
+    "lte",
+    "network-optimization",
+    "ai",
+    "agentic",
+    "rag",
+    "elex",
+    "cognitive-ai",
+    "troubleshooting"
+  ],
+  "author": "Ericsson RAN AI Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
